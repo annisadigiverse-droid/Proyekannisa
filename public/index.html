@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dongeng Nusantara — Aplikasi Cerita Rakyat Indonesia</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand" id="brand">Dongeng Nusantara</h1>
+    <nav class="tabs" aria-label="Menu utama">
+      <button id="tabStories" class="tab active" type="button">Cerita</button>
+      <button id="tabMusic" class="tab" type="button">Musik</button>
+      <button id="tabRequest" class="tab" type="button">Request</button>
+    </nav>
+    <button id="backBtn" class="back-btn" hidden aria-label="Kembali">←</button>
+    <div class="tools" id="readerTools" hidden>
+      <button id="fontDown" aria-label="Perkecil huruf">A-</button>
+      <button id="fontUp" aria-label="Perbesar huruf">A+</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="listView">
+      <p class="subtitle">Pilih dongeng bahasa Indonesia untuk dibaca.</p>
+      <div id="storyList" class="story-list"></div>
+    </section>
+
+    <section id="readerView" hidden>
+      <article class="reader">
+        <p class="reader-meta" id="storyMeta"></p>
+        <h2 id="storyTitle"></h2>
+        <div id="storyBody" class="story-body"></div>
+      </article>
+    </section>
+
+    <section id="musicView" hidden>
+      <p class="subtitle">Dengarkan lagu dari YouTube. Pilih lagu Indonesia atau Inggris.</p>
+
+      <div class="player-box">
+        <div id="playerFrame" class="player-frame">
+          <p class="player-placeholder">Pilih lagu di bawah untuk mulai memutar.</p>
+        </div>
+        <p class="player-title" id="nowPlaying">Belum ada lagu diputar</p>
+        <a id="youtubeLink" class="youtube-link" href="https://www.youtube.com" target="_blank" rel="noopener" hidden>Buka di YouTube</a>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter bahasa lagu">
+        <button class="filter active" data-lang="all" type="button">Semua</button>
+        <button class="filter" data-lang="id" type="button">Indonesia</button>
+        <button class="filter" data-lang="en" type="button">Inggris</button>
+      </div>
+
+      <div id="songList" class="song-list"></div>
+    </section>
+
+    <section id="requestView" hidden>
+      <p class="subtitle">Request lagu apa saja. Tempel link YouTube kalau ada, atau tulis judulnya saja lalu cari di YouTube.</p>
+
+      <form id="requestForm" class="request-form card">
+        <label class="field">
+          <span>Judul lagu / artis</span>
+          <input id="reqTitle" type="text" placeholder="Contoh: Laskar Pelangi - Nidji" maxlength="80" required />
+        </label>
+        <label class="field">
+          <span>Link YouTube (opsional)</span>
+          <input id="reqLink" type="text" placeholder="https://youtu.be/..." />
+        </label>
+        <label class="field">
+          <span>Bahasa lagu</span>
+          <select id="reqLang">
+            <option value="id">Indonesia</option>
+            <option value="en">Inggris</option>
+          </select>
+        </label>
+        <button type="submit" class="primary-btn">Kirim request</button>
+      </form>
+      <p id="reqMsg" class="req-msg" role="status"></p>
+
+      <h3 class="section-title">Request kamu</h3>
+      <div id="requestList" class="song-list"></div>
+    </section>
+  </main>
+
+  <script src="stories.js"></script>
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
